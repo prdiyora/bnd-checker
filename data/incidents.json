@@ -376,5 +376,12 @@
     "start": "2026-11-30T07:50:47.532Z",
     "end": "2026-11-30T08:01:22.873Z",
     "reason": "timeout"
+  },
+  {
+    "monitorId": "snapseller-backend",
+    "name": "SnapSeller Backend Health",
+    "start": "2026-12-01T06:45:46.106Z",
+    "end": null,
+    "reason": "timeout"
   }
 ]
