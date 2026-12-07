@@ -1,11 +1,11 @@
 {
   "monitors": {
     "snapseller-backend": {
-      "status": "down",
-      "since": "2026-12-07T03:25:34.054Z",
-      "lastCheck": "2026-12-07T03:30:56.004Z",
-      "lastLatencyMs": 30001,
-      "lastError": "timeout"
+      "status": "up",
+      "since": "2026-12-07T03:40:41.457Z",
+      "lastCheck": "2026-12-07T03:40:41.457Z",
+      "lastLatencyMs": 1091,
+      "lastError": null
     }
   }
 }
