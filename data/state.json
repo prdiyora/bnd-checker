@@ -3,8 +3,8 @@
     "snapseller-backend": {
       "status": "up",
       "since": "2026-12-18T01:40:40.492Z",
-      "lastCheck": "2026-12-18T18:40:47.037Z",
-      "lastLatencyMs": 1069,
+      "lastCheck": "2026-12-18T18:45:45.786Z",
+      "lastLatencyMs": 997,
       "lastError": null
     }
   }
