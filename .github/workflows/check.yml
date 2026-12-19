@@ -10,11 +10,12 @@ permissions:
 
 concurrency:
   group: uptime-check
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +40,17 @@ jobs:
           git add data/
           if git diff --cached --quiet; then
             echo "no data changes"
-          else
-            git commit -m "data: uptime check $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            exit 0
           fi
+          git commit -m "data: uptime check $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "pushed on attempt ${attempt}"
+              exit 0
+            fi
+            echo "push rejected, rebasing before attempt $((attempt+1))"
+            git pull --rebase origin main
+            sleep 3
+          done
+          echo "push still failing after 3 attempts"
+          exit 1
